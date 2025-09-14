@@ -1,0 +1,4 @@
+FROM smollm2:360m
+MESSAGE /app/fine-tune/qa_data.jsonl
+PARAMETER
+  temperature 0.5

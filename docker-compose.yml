@@ -1,17 +1,27 @@
-version: '3.8'
-
 services:
   ollama:
     image: ollama/ollama:latest
+    container_name: ollama
     ports:
       - "11434:11434"
     volumes:
       - ollama_data:/root/.ollama
+      - ./fine-tuning:/app/fine-tuning
     environment:
       - OLLAMA_HOST=0.0.0.0
-    restart: unless-stopped
+      - OLLAMA_MAX_LOADED_MODELS=1
+      # - OLLAMA_NUM_THREADS=4
+    # restart: unless-stopped
+    #deploy:
+    #  resources:
+    #    limits:
+    #      cpus: 4
+    #      memory: 4G
+    # security_opt:
+    #   - seccomp=unconfined  # sozusagen als root
     # Falls du eine GPU hast, entkommentiere die nächsten Zeilen:
-    # deploy:
+    # der part wäre für GPU gedacht
+    # deploy;
     #   resources:
     #     reservations:
     #       devices:
